@@ -29,6 +29,7 @@ import trabajo3 from "@/assets/trabajo-3.jpg.asset.json";
 import trabajo4 from "@/assets/trabajo-4.jpg.asset.json";
 import trabajo5 from "@/assets/trabajo-5.jpg.asset.json";
 import trabajo6 from "@/assets/trabajo-6.jpg.asset.json";
+import trabajo7 from "@/assets/trabajo-7.jpg.asset.json";
 import { InstagramIcon, PawMark, WhatsAppIcon } from "@/components/brand-icons";
 import {
   Accordion,
@@ -40,6 +41,7 @@ import {
 const WHATSAPP_TURNO =
   "https://wa.me/5491121725652?text=Hola!%20Quisiera%20consultar%20por%20un%20turno%20de%20peluquer%C3%ADa%20canina%20a%20domicilio";
 const WHATSAPP = "https://wa.me/5491121725652";
+const GOOGLE_REVIEWS = "https://maps.app.goo.gl/PNL8x6Bqeb7DYQZm7";
 const INSTAGRAM = "https://www.instagram.com/baby.groomer?psln=MW11eXF2ejZxcDhnag==";
 
 const TITLE = "Baby Groomer — Baño y Peluquería Canina a Domicilio en Pilar";
@@ -130,21 +132,25 @@ const WORKS = [
   { src: trabajo4.url, alt: "Caniche gris con babero de esmoquin y moño rojo" },
   { src: trabajo5.url, alt: "Cocker dorado con moño lila" },
   { src: trabajo6.url, alt: "Perro blanco y negro con moño azul" },
+  { src: trabajo7.url, alt: "Cachorro de pelo duro con moño celeste" },
 ];
 
 const TESTIMONIALS = [
   {
     name: "Carolina M.",
+    rating: 5,
     pet: "mamá de Lola (Caniche)",
     text: "Llegó a la hora exacta que habíamos acordado y con todo lo necesario. Súper puntual y prolija, dejó el lavadero impecable.",
   },
   {
     name: "Martín R.",
+    rating: 5,
     pet: "papá de Rocco (Schnauzer)",
     text: "Rocco es muy miedoso y siempre la pasaba mal en la peluquería. Acá lo trataron con una paciencia y un cariño increíbles. ¡Quedó tranquilo!",
   },
   {
     name: "Florencia G.",
+    rating: 5,
     pet: "mamá de Mía (Shih Tzu)",
     text: "El corte quedó hermoso, parejo y tal cual lo pedí. Se nota la formación profesional en cada detalle. ¡Ya reservamos el próximo turno!",
   },
@@ -494,27 +500,83 @@ function Coverage() {
   );
 }
 
+const STAR_FILTERS = [0, 5, 4, 3, 2, 1];
+
 function Testimonials() {
+  const [stars, setStars] = useState(0);
+  const shown = stars === 0 ? TESTIMONIALS : TESTIMONIALS.filter((t) => t.rating === stars);
   return (
     <section id="testimonios" className="bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading eyebrow="Clientes felices" title="Testimonios de Clientes" />
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <li key={t.name} className="flex flex-col rounded-3xl border border-blush bg-cream p-7">
-              <div className="flex gap-1" role="img" aria-label="5 de 5 estrellas">
-                {[0, 1, 2, 3, 4].map((n) => (
-                  <Star key={n} className="size-5 fill-gold text-gold" />
-                ))}
-              </div>
-              <blockquote className="mt-4 grow leading-relaxed text-foreground/85">
-                “{t.text}”
-              </blockquote>
-              <p className="mt-5 font-extrabold text-foreground">{t.name}</p>
-              <p className="text-sm text-muted-foreground">{t.pet}</p>
-            </li>
+        <div
+          role="group"
+          aria-label="Filtrar reseñas por estrellas"
+          className="mt-10 flex flex-wrap items-center justify-center gap-2"
+        >
+          {STAR_FILTERS.map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setStars(n)}
+              aria-pressed={stars === n}
+              aria-label={n === 0 ? "Todas las reseñas" : `${n} estrellas`}
+              className={`inline-flex items-center gap-1 rounded-full border-2 px-4 py-2 text-sm font-bold transition ${
+                stars === n
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-blush bg-cream text-foreground/80 hover:border-primary"
+              }`}
+            >
+              {n === 0 ? (
+                "Todas"
+              ) : (
+                <>
+                  {n}
+                  <Star className="size-4 fill-gold text-gold" />
+                </>
+              )}
+            </button>
           ))}
-        </ul>
+        </div>
+        {shown.length === 0 ? (
+          <p className="mt-10 text-center text-lg text-muted-foreground">
+            No hay reseñas con esa cantidad de estrellas.
+          </p>
+        ) : (
+          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            {shown.map((t) => (
+              <li
+                key={t.name}
+                className="flex flex-col rounded-3xl border border-blush bg-cream p-7"
+              >
+                <div className="flex gap-1" role="img" aria-label={`${t.rating} de 5 estrellas`}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star
+                      key={n}
+                      className={`size-5 ${n <= t.rating ? "fill-gold text-gold" : "text-gold/40"}`}
+                    />
+                  ))}
+                </div>
+                <blockquote className="mt-4 grow leading-relaxed text-foreground/85">
+                  “{t.text}”
+                </blockquote>
+                <p className="mt-5 font-extrabold text-foreground">{t.name}</p>
+                <p className="text-sm text-muted-foreground">{t.pet}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-10 text-center">
+          <a
+            href={GOOGLE_REVIEWS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-7 py-4 text-base font-bold text-primary-deep transition hover:-translate-y-0.5 hover:bg-cream"
+          >
+            <Star className="size-5 fill-gold text-gold" />
+            Ver todas las reseñas en Google
+          </a>
+        </div>
       </div>
     </section>
   );
