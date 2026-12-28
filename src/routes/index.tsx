@@ -21,6 +21,14 @@ import {
 } from "lucide-react";
 
 import logoAsset from "@/assets/baby-groomer-logo.png.asset.json";
+import certificadoAsset from "@/assets/certificado-lumax.jpg.asset.json";
+import diplomaAsset from "@/assets/priscila-diploma-lumax.jpg.asset.json";
+import trabajo1 from "@/assets/trabajo-1.jpg.asset.json";
+import trabajo2 from "@/assets/trabajo-2.jpg.asset.json";
+import trabajo3 from "@/assets/trabajo-3.jpg.asset.json";
+import trabajo4 from "@/assets/trabajo-4.jpg.asset.json";
+import trabajo5 from "@/assets/trabajo-5.jpg.asset.json";
+import trabajo6 from "@/assets/trabajo-6.jpg.asset.json";
 import { InstagramIcon, PawMark, WhatsAppIcon } from "@/components/brand-icons";
 import {
   Accordion,
@@ -114,6 +122,15 @@ const SERVICES = [
     text: "Terminación prolija con productos suaves aptos para mascotas.",
   },
 ] satisfies { icon: LucideIcon; title: string; text: string }[];
+
+const WORKS = [
+  { src: trabajo1.url, alt: "Schnauzer recién peinado con moño rojo" },
+  { src: trabajo2.url, alt: "Caniche blanco esponjoso con pañuelo floreado" },
+  { src: trabajo3.url, alt: "Caniche color damasco con moño verde" },
+  { src: trabajo4.url, alt: "Caniche gris con babero de esmoquin y moño rojo" },
+  { src: trabajo5.url, alt: "Cocker dorado con moño lila" },
+  { src: trabajo6.url, alt: "Perro blanco y negro con moño azul" },
+];
 
 const TESTIMONIALS = [
   {
@@ -325,14 +342,23 @@ function About() {
   return (
     <section id="sobre-mi" className="bg-background py-16 sm:py-24">
       <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 sm:px-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16">
-        <div className="mx-auto flex size-52 flex-col items-center justify-center rounded-full border-2 border-gold bg-gold-soft p-2 text-center shadow-soft sm:size-60">
-          <div className="flex size-full flex-col items-center justify-center rounded-full border border-dashed border-gold px-6">
-            <Award className="size-9 text-gold-deep" />
-            <p className="mt-2 text-[0.7rem] font-bold tracking-[0.2em] text-gold-deep uppercase">
-              Formación Profesional
-            </p>
-            <p className="font-script text-4xl leading-tight text-gold-deep">en Lumax</p>
-          </div>
+        <div className="relative mx-auto w-full max-w-sm pr-10 pb-14 md:w-80">
+          <img
+            src={diplomaAsset.url}
+            alt="Recibiendo el diploma de peluquería canina en la academia Lumax"
+            width={966}
+            height={1200}
+            loading="lazy"
+            className="aspect-[4/5] w-full rounded-3xl border-4 border-background object-cover shadow-soft ring-2 ring-blush"
+          />
+          <img
+            src={certificadoAsset.url}
+            alt="Certificado del taller de corte comercial de la academia Lumax"
+            width={900}
+            height={1200}
+            loading="lazy"
+            className="absolute right-0 bottom-0 aspect-[5/4] w-3/5 rotate-3 rounded-2xl border-4 border-background object-cover shadow-soft ring-2 ring-gold/60"
+          />
         </div>
         <div className="text-center md:text-left">
           <p className="text-xs font-bold tracking-[0.25em] text-gold-deep uppercase">
@@ -346,6 +372,15 @@ function About() {
             de brindar un servicio de peluquería y baño de excelencia directamente en tu casa,
             respetando los tiempos de cada mascota y priorizando siempre su bienestar, tranquilidad
             y cuidado.
+          </p>
+          <p className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-gold bg-gold-soft py-2 pr-5 pl-3 text-left">
+            <Award className="size-8 shrink-0 text-gold-deep" />
+            <span className="leading-tight">
+              <span className="block text-[0.7rem] font-bold tracking-[0.2em] text-gold-deep uppercase">
+                Formación Profesional
+              </span>
+              <span className="block font-script text-2xl text-gold-deep">en Lumax</span>
+            </span>
           </p>
         </div>
       </div>
@@ -398,6 +433,33 @@ function Services() {
               <h3 className="mt-5 text-lg font-extrabold text-foreground">{s.title}</h3>
               <span className="mt-3 block h-0.5 w-10 rounded-full bg-gold" />
               <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Works() {
+  return (
+    <section id="trabajos" className="bg-cream py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <SectionHeading eyebrow="Antes mimados, después divinos" title="Trabajos Realizados" />
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {WORKS.map((w) => (
+            <li
+              key={w.src}
+              className="overflow-hidden rounded-3xl border-4 border-background shadow-soft ring-1 ring-blush"
+            >
+              <img
+                src={w.src}
+                alt={w.alt}
+                width={900}
+                height={1125}
+                loading="lazy"
+                className="aspect-[4/5] w-full object-cover transition duration-500 hover:scale-105"
+              />
             </li>
           ))}
         </ul>
@@ -569,6 +631,7 @@ function Index() {
         <About />
         <HowItWorks />
         <Services />
+        <Works />
         <Coverage />
         <Testimonials />
         <Faq />
