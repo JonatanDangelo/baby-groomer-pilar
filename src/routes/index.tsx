@@ -41,7 +41,7 @@ import {
 const WHATSAPP_TURNO =
   "https://wa.me/5491121725652?text=Hola!%20Quisiera%20consultar%20por%20un%20turno%20de%20peluquer%C3%ADa%20canina%20a%20domicilio";
 const WHATSAPP = "https://wa.me/5491121725652";
-const GOOGLE_REVIEWS = "https://g.page/r/CeSnJG_ixrbBECE/review ";
+const GOOGLE_REVIEWS = "https://maps.app.goo.gl/o8FrJU6Qc8qX3TVF6";
 const INSTAGRAM = "https://www.instagram.com/baby.groomer?psln=MW11eXF2ejZxcDhnag==";
 
 const TITLE = "Baby Groomer — Baño y Peluquería Canina a Domicilio en Pilar";
