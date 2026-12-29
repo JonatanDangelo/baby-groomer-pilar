@@ -135,26 +135,6 @@ const WORKS = [
   { src: trabajo7.url, alt: "Cachorro de pelo duro con moño celeste" },
 ];
 
-const TESTIMONIALS = [
-  {
-    name: "Carolina M.",
-    rating: 5,
-    pet: "mamá de Lola (Caniche)",
-    text: "Llegó a la hora exacta que habíamos acordado y con todo lo necesario. Súper puntual y prolija, dejó el lavadero impecable.",
-  },
-  {
-    name: "Martín R.",
-    rating: 5,
-    pet: "papá de Rocco (Schnauzer)",
-    text: "Rocco es muy miedoso y siempre la pasaba mal en la peluquería. Acá lo trataron con una paciencia y un cariño increíbles. ¡Quedó tranquilo!",
-  },
-  {
-    name: "Florencia G.",
-    rating: 5,
-    pet: "mamá de Mía (Shih Tzu)",
-    text: "El corte quedó hermoso, parejo y tal cual lo pedí. Se nota la formación profesional en cada detalle. ¡Ya reservamos el próximo turno!",
-  },
-];
 
 const FAQS = [
   {
@@ -500,82 +480,43 @@ function Coverage() {
   );
 }
 
-const STAR_FILTERS = [0, 5, 4, 3, 2, 1];
+
 
 function Testimonials() {
-  const [stars, setStars] = useState(0);
-  const shown = stars === 0 ? TESTIMONIALS : TESTIMONIALS.filter((t) => t.rating === stars);
   return (
-    <section id="testimonios" className="bg-background py-16 sm:py-24">
+    <section
+      id="testimonios"
+      className="bg-background py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <SectionHeading eyebrow="Clientes felices" title="Testimonios de Clientes" />
-        <div
-          role="group"
-          aria-label="Filtrar reseñas por estrellas"
-          className="mt-10 flex flex-wrap items-center justify-center gap-2"
-        >
-          {STAR_FILTERS.map((n) => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => setStars(n)}
-              aria-pressed={stars === n}
-              aria-label={n === 0 ? "Todas las reseñas" : `${n} estrellas`}
-              className={`inline-flex items-center gap-1 rounded-full border-2 px-4 py-2 text-sm font-bold transition ${
-                stars === n
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-blush bg-cream text-foreground/80 hover:border-primary"
-              }`}
-            >
-              {n === 0 ? (
-                "Todas"
-              ) : (
-                <>
-                  {n}
-                  <Star className="size-4 fill-gold text-gold" />
-                </>
-              )}
-            </button>
-          ))}
-        </div>
-        {shown.length === 0 ? (
-          <p className="mt-10 text-center text-lg text-muted-foreground">
-            No hay reseñas con esa cantidad de estrellas.
-          </p>
-        ) : (
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
-            {shown.map((t) => (
-              <li
-                key={t.name}
-                className="flex flex-col rounded-3xl border border-blush bg-cream p-7"
-              >
-                <div className="flex gap-1" role="img" aria-label={`${t.rating} de 5 estrellas`}>
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <Star
-                      key={n}
-                      className={`size-5 ${n <= t.rating ? "fill-gold text-gold" : "text-gold/40"}`}
-                    />
-                  ))}
-                </div>
-                <blockquote className="mt-4 grow leading-relaxed text-foreground/85">
-                  “{t.text}”
-                </blockquote>
-                <p className="mt-5 font-extrabold text-foreground">{t.name}</p>
-                <p className="text-sm text-muted-foreground">{t.pet}</p>
-              </li>
-            ))}
-          </ul>
-        )}
+
+        <SectionHeading
+          eyebrow="Tu opinión nos importa"
+          title="Reseñas de nuestros clientes"
+        />
+
         <div className="mt-10 text-center">
+
+          <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground">
+            En Baby Groomer trabajamos con amor, paciencia y
+            dedicación para brindar el mejor cuidado a cada
+            peludito.
+
+            Conocé las experiencias de nuestros clientes
+            y descubrí sus opiniones en Google.
+          </p>
+
           <a
             href={GOOGLE_REVIEWS}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary bg-background px-7 py-4 text-base font-bold text-primary-deep transition hover:-translate-y-0.5 hover:bg-cream"
+            className="inline-flex items-center justify-center gap-3 rounded-full border-2 border-primary bg-background px-8 py-4 text-base font-bold text-primary-deep transition hover:-translate-y-0.5 hover:bg-cream"
           >
             <Star className="size-5 fill-gold text-gold" />
-            Ver todas las reseñas en Google
+
+            Ver reseñas en Google Maps
           </a>
+
         </div>
       </div>
     </section>
